@@ -37,6 +37,7 @@ import { SCROLL_AMOUNT, PRESICION_LENGTH } from "../constants/common";
 import { useWeb3React } from "@web3-react/core";
 import WinnerTable from "../components/winner/WinnerTable";
 import WinnerCardComponent from "../components/WinnerCardComponent";
+import UserProfileCard from "../components/UserProfileCard";
 import {
   Input,
   InputAdornment,
@@ -98,6 +99,25 @@ const Dashboard: React.FC<{}> = () => {
   const [prevAnswer, setPrevAnswer] = useState<number>(0);
 
   const cardsContainer = useRef<HTMLDivElement>(null);
+
+  // Sample user data for demonstration
+  const featuredUsers = [
+    {
+      name: "Alex Johnson",
+      email: "alex.johnson@example.com",
+      profileImageUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
+    },
+    {
+      name: "Sarah Chen",
+      email: "sarah.chen@example.com",
+      profileImageUrl: "https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=150&h=150&fit=crop&crop=face"
+    },
+    {
+      name: "Mike Rodriguez",
+      email: "mike.rodriguez@example.com"
+      // No profileImageUrl - will use default image
+    }
+  ];
 
   const setDisplayData = async (selectedEpoch: number) => {
     const epochIds = [];
@@ -503,6 +523,24 @@ const Dashboard: React.FC<{}> = () => {
         <div className="flex items-center justify-center w-full text-4xl text-white">
           LEADERBOARD
         </div>
+        
+        {/* Featured Users Section */}
+        <div className="flex flex-col items-center w-full gap-6 my-8">
+          <div className="flex items-center justify-center w-full text-2xl text-white">
+            FEATURED USERS
+          </div>
+          <div className="flex flex-wrap justify-center gap-6 w-full">
+            {featuredUsers.map((user, index) => (
+              <UserProfileCard
+                key={index}
+                name={user.name}
+                email={user.email}
+                profileImageUrl={user.profileImageUrl}
+              />
+            ))}
+          </div>
+        </div>
+
         <div className="flex items-center justify-center w-full text-white">
           <div className="flex items-center w-1/2">
             <Select
